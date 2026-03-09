@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TubeWell Water App</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f2f5f7;
+padding:20px;
+}
+
+.container{
+background:white;
+padding:20px;
+border-radius:10px;
+max-width:500px;
+margin:auto;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+text-align:center;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:8px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#2e7d32;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1b5e20;
+}
+
+.record{
+background:#f9f9f9;
+padding:10px;
+margin-top:10px;
+border-radius:6px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>TubeWell Water Record</h2>
+
+<input id="name" placeholder="گاہک کا نام">
+
+<input id="phone" placeholder="فون نمبر">
+
+<input id="hours" type="number" placeholder="گھنٹے">
+
+<input id="rate" type="number" placeholder="فی گھنٹہ ریٹ">
+
+<button onclick="save()">محفوظ کریں</button>
+
+<div id="records"></div>
+
+</div>
+
+<script>
+
+let records = JSON.parse(localStorage.getItem("waterRecords")) || []
+
+function save(){
+
+let name=document.getElementById("name").value
+let phone=document.getElementById("phone").value
+let hours=document.getElementById("hours").value
+let rate=document.getElementById("rate").value
+
+let amount=hours*rate
+
+let rec={
+name,
+phone,
+hours,
+rate,
+amount
+}
+
+records.push(rec)
+
+localStorage.setItem("waterRecords",JSON.stringify(records))
+
+show()
+
+}
+
+function show(){
+
+let html=""
+
+records.forEach(r=>{
+html+=`
+<div class="record">
+<b>${r.name}</b><br>
+فون: ${r.phone}<br>
+گھنٹے: ${r.hours}<br>
+ریٹ: ${r.rate}<br>
+کل رقم: Rs ${r.amount}
+</div>
+`
+})
+
+document.getElementById("records").innerHTML=html
+
+}
+
+show()
+
+</script>
+
+</body>
+</html>
